@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { GameRun } from "@/entities/game/model/types";
 import { QUESTION_BANK } from "@/entities/data/questions";
 import { useRouter } from "next/navigation";
+import { getRequiredCorrectAnswers } from "@/entities/game/model/game-utils";
 
 type Props = {
     run: GameRun | null;
@@ -17,6 +18,8 @@ export const useQuizGame = ({ run, completeLevel, levelId }: Props) => {
     const [startedAt] = useState(() => performance.now());
     const [elapsed, setElapsed] = useState(0);
     const [finished, setFinished] = useState(false);
+
+    const requiredCorrectAnswers = getRequiredCorrectAnswers(levelId);
 
     useEffect(() => {
         if (finished) return;
@@ -54,7 +57,7 @@ export const useQuizGame = ({ run, completeLevel, levelId }: Props) => {
 
         setFinished(true);
 
-        const passed = newCorrectAnswers >= 5;
+        const passed = newCorrectAnswers >= requiredCorrectAnswers;
 
         const score = passed ? newCorrectAnswers * 100 + Math.max(0, 200 - elapsed) : 0;
         completeLevel(score);
@@ -71,6 +74,7 @@ export const useQuizGame = ({ run, completeLevel, levelId }: Props) => {
         currentLevelId,
         questions,
         question,
+        requiredCorrectAnswers,
         handleAnswer,
     };
 };

@@ -24,6 +24,7 @@ export const QuizGame = ({ levelId }: Props) => {
         currentLevelId,
         questions,
         question,
+        requiredCorrectAnswers,
         handleAnswer,
     } = useQuizGame({ run, completeLevel, levelId });
 
@@ -89,6 +90,12 @@ export const QuizGame = ({ levelId }: Props) => {
                             {answer}
                         </button>
                     ))}
+                </div>
+
+                <div className="mb-6 rounded-lg border border-blue-500/30 bg-blue-500/10 p-4">
+                    <p className="font-medium">Для прохождения уровня необходимо ответить правильно:</p>
+
+                    <p className="mt-1 text-lg font-bold">{requiredCorrectAnswers} из 10 вопросов</p>
                 </div>
 
                 {finished && correctAnswers < 5 && (

@@ -56,6 +56,10 @@ export const useCrosswordGame = ({ run, completeLevel, levelId }: Props) => {
 
                 if (existingCell) {
                     existingCell.wordIds.push(word.id);
+
+                    if (index === 0) {
+                        existingCell.number = word.number;
+                    }
                 } else {
                     cells[key] = {
                         row,

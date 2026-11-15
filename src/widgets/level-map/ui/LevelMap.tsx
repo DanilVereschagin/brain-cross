@@ -5,7 +5,7 @@ import cn from "classnames";
 import { LEVELS } from "@/entities/data/levels";
 import { useGameStore } from "@/entities/game/model/store";
 import { getLevelStatus } from "@/entities/game/model/game-utils";
-import { LockKeyhole, Check, Play } from "lucide-react";
+import { LockKeyhole, Check, Play, X } from "lucide-react";
 
 export const LevelMap = () => {
     const router = useRouter();
@@ -35,12 +35,15 @@ export const LevelMap = () => {
 
                     const isCurrent = status === "current";
                     const isCompleted = status === "completed";
+                    const isFail = currentRun.progress[levelId]?.score === 0;
 
                     const additionalStyles = isCurrent
                         ? "border-blue-500 bg-blue-50 hover:bg-blue-100"
-                        : isCompleted
-                          ? "border-green-300 bg-green-50"
-                          : "border-gray-200 bg-gray-100 opacity-60";
+                        : !isCompleted
+                          ? "border-gray-200 bg-gray-100 opacity-60"
+                          : isFail
+                            ? "border-red-500 bg-red-50"
+                            : "border-green-300 bg-green-50";
 
                     const message = isCompleted
                         ? `Пройдено: ${currentRun.progress[levelId]?.score} очков`
@@ -62,7 +65,11 @@ export const LevelMap = () => {
                         >
                             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
                                 {isCompleted ? (
-                                    <Check className="text-green-600" />
+                                    isFail ? (
+                                        <X className={"text-red-500"} />
+                                    ) : (
+                                        <Check className="text-green-600" />
+                                    )
                                 ) : isCurrent ? (
                                     <Play className="text-blue-600" />
                                 ) : (
