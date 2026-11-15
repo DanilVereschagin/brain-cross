@@ -2,6 +2,8 @@ import { QuizGame } from "@/features/play-quiz";
 import { notFound } from "next/navigation";
 import { LEVELS } from "@/entities/data/levels";
 import { MemoryGame } from "@/features/play-memory";
+import { RiddleGame } from "@/features/play-riddle";
+import { CrosswordGame } from "@/features/play-crossword";
 
 interface Props {
     params: Promise<{
@@ -25,16 +27,12 @@ export const LevelPage = async ({ params }: Props) => {
     switch (level.mode) {
         case "quiz":
             return <QuizGame levelId={Number(levelId)} />;
-
         case "crossword":
-            return <div>Кроссворд пока не реализован</div>;
-
+            return <CrosswordGame levelId={Number(levelId)} />;
         case "memory":
             return <MemoryGame levelId={Number(levelId)} />;
-
         case "riddle":
-            return <div>Загадки пока не реализованы.</div>;
-
+            return <RiddleGame levelId={Number(levelId)} />;
         default:
             return <div>Неизвестный режим.</div>;
     }

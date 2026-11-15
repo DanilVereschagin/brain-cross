@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { MEMORY_LEVELS } from "@/entities/data/memory";
-import { router } from "next/client";
 import { useGameStore } from "@/entities/game/model/store";
 import { GameRun } from "@/entities/game/model/types";
 import { shuffleCards } from "@/features/play-memory/model/lib";
+import { useRouter } from "next/navigation";
 
 type Props = {
     levelId: number;
@@ -18,6 +18,8 @@ type MemoryCard = {
 };
 
 export const useMemoryGame = ({ levelId, run }: Props) => {
+    const router = useRouter();
+
     const completeLevel = useGameStore((state) => state.completeLevel);
 
     const [cards, setCards] = useState<MemoryCard[]>([]);

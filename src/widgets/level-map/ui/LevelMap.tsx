@@ -16,12 +16,11 @@ export const LevelMap = () => {
 
     return (
         <div className="mx-auto max-w-[80%]">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold">BrainCross</h1>
-
-                <p className="mt-2 text-gray-500">Пройди все 20 уровней последовательно.</p>
-
-                <p className="mt-2 font-medium">Очки: {currentRun.totalScore}</p>
+            <div className="p-2 mb-8 flex justify-between items-center bg-blue-100 border border-blue-300 rounded-xl">
+                <h1 className="p-2 text-3xl font-bold bg-white border border-blue-300 rounded-xl">BrainCross</h1>
+                <p className="p-2 text-lg w-fit bg-white border border-blue-300 rounded-xl">
+                    Очки: {currentRun.totalScore}
+                </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">

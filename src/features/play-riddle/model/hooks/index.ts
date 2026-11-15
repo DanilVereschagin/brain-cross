@@ -1,0 +1,1 @@
+export { useRiddleGame } from "./useRiddleGame";

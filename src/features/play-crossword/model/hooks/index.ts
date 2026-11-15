@@ -1,0 +1,1 @@
+export { useCrosswordGame } from "./useCrosswordName";
