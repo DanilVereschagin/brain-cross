@@ -11,6 +11,10 @@ export const LevelMap = () => {
     const router = useRouter();
 
     const currentRun = useGameStore((state) => state.currentRun);
+    const finishGame = useGameStore((state) => state.finishGame);
+
+    const allLevelsCompleted =
+        currentRun !== null && currentRun.levels.every((levelId) => currentRun.progress[levelId]?.completed === true);
 
     if (!currentRun) return null;
 
@@ -78,14 +82,22 @@ export const LevelMap = () => {
                             </div>
 
                             <span className="font-bold">Уровень {position}</span>
-
                             <span className="text-center text-sm">{level.title}</span>
-
                             <span className="text-xs text-gray-500">{message}</span>
                         </button>
                     );
                 })}
             </div>
+            {allLevelsCompleted && (
+                <div className="mt-8 flex justify-center">
+                    <button
+                        onClick={finishGame}
+                        className="rounded-lg bg-green-600 px-8 py-3 font-semibold text-white transition hover:bg-green-700"
+                    >
+                        Завершить кампанию
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

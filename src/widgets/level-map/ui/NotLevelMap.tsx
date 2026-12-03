@@ -1,4 +1,5 @@
 import { useGameStore } from "@/entities/game/model/store";
+import Link from "next/link";
 
 export const NotLevelMap = () => {
     const startNewGame = useGameStore((state) => state.startNewGame);
@@ -13,6 +14,13 @@ export const NotLevelMap = () => {
                 <button onClick={startNewGame} className="rounded-xl bg-blue-600 px-6 py-3 text-white">
                     Начать игру
                 </button>
+
+                <Link
+                    href="/leaderboard"
+                    className="rounded-lg bg-white px-6 py-3 text-center font-semibold transition border border-blue-500 text-blue-500"
+                >
+                    Таблица лидеров
+                </Link>
             </div>
         </div>
     );
