@@ -7,8 +7,18 @@ export const Home = () => {
 
             <p className="text-gray-500">Испытай свою память, логику и скорость.</p>
 
-            <Link href="/levels" className="rounded-xl bg-blue-600 px-8 py-4 text-white">
-                Играть
+            <Link
+                href="/levels"
+                className="rounded-lg bg-blue-500 text-white px-5 py-2 transition border hover:bg-white hover:border-blue-500 hover:text-blue-500"
+            >
+                Продолжить
+            </Link>
+
+            <Link
+                href="/leaderboard"
+                className="rounded-lg bg-blue-500 text-white px-5 py-2 transition border hover:bg-white hover:border-blue-500 hover:text-blue-500"
+            >
+                Таблица лидеров
             </Link>
         </main>
     );

@@ -6,11 +6,13 @@ import { LEVELS } from "@/entities/data/levels";
 import { useGameStore } from "@/entities/game/model/store";
 import { getLevelStatus } from "@/entities/game/model/game-utils";
 import { LockKeyhole, Check, Play, X } from "lucide-react";
+import Link from "next/link";
 
 export const LevelMap = () => {
     const router = useRouter();
 
     const currentRun = useGameStore((state) => state.currentRun);
+    const startNewGame = useGameStore((state) => state.startNewGame);
     const finishGame = useGameStore((state) => state.finishGame);
 
     const allLevelsCompleted =
@@ -22,6 +24,12 @@ export const LevelMap = () => {
         <div className="mx-auto max-w-[80%]">
             <div className="p-2 mb-8 flex justify-between items-center bg-blue-100 border border-blue-300 rounded-xl">
                 <h1 className="p-2 text-3xl font-bold bg-white border border-blue-300 rounded-xl">BrainCross</h1>
+                <Link
+                    href="/leaderboard"
+                    className="rounded-lg bg-blue-500 text-white px-5 py-2 transition border hover:bg-white hover:border-blue-500 hover:text-blue-500"
+                >
+                    Таблица лидеров
+                </Link>
                 <p className="p-2 text-lg w-fit bg-white border border-blue-300 rounded-xl">
                     Очки: {currentRun.totalScore}
                 </p>
@@ -88,16 +96,23 @@ export const LevelMap = () => {
                     );
                 })}
             </div>
-            {allLevelsCompleted && (
-                <div className="mt-8 flex justify-center">
+
+            <div className="mt-8 flex justify-between">
+                <button
+                    onClick={startNewGame}
+                    className="rounded-lg bg-red-500 px-8 py-3 font-semibold text-white transition hover:bg-red-700"
+                >
+                    Сбросить процесс
+                </button>
+                {allLevelsCompleted && (
                     <button
                         onClick={finishGame}
                         className="rounded-lg bg-green-600 px-8 py-3 font-semibold text-white transition hover:bg-green-700"
                     >
                         Завершить кампанию
                     </button>
-                </div>
-            )}
+                )}
+            </div>
         </div>
     );
 };
