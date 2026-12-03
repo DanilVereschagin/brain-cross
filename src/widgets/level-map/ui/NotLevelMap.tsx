@@ -11,13 +11,16 @@ export const NotLevelMap = () => {
 
                 <p>У тебя пока нет активной игры.</p>
 
-                <button onClick={startNewGame} className="rounded-xl bg-blue-600 px-6 py-3 text-white">
+                <button
+                    onClick={startNewGame}
+                    className="rounded-lg bg-blue-500 text-white px-5 py-2 transition border hover:bg-white hover:border-blue-500 hover:text-blue-500"
+                >
                     Начать игру
                 </button>
 
                 <Link
                     href="/leaderboard"
-                    className="rounded-lg bg-white px-6 py-3 text-center font-semibold transition border border-blue-500 text-blue-500"
+                    className="rounded-lg bg-blue-500 text-white px-5 py-2 transition border hover:bg-white hover:border-blue-500 hover:text-blue-500"
                 >
                     Таблица лидеров
                 </Link>

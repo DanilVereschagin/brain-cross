@@ -64,7 +64,7 @@ export const CrosswordGame = ({ levelId }: Props) => {
     };
 
     return (
-        <main className="w-full h-[90vh] flex flex-col justify-center items-center p-6">
+        <main className="w-full h-full flex flex-col justify-center items-center p-6 overflow-auto">
             <div className={"w-[50%] flex flex-col gap-4"}>
                 <header className="w-full flex items-center justify-between">
                     <div>
