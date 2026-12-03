@@ -76,77 +76,79 @@ export const RiddleGame = ({ levelId }: Props) => {
     }
 
     return (
-        <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6">
-            <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold">Задачи на логику</h1>
+        <main className="w-full h-[90vh] flex justify-center items-center">
+            <div className={"w-[50%] flex flex-col gap-4"}>
+                <div className="flex items-center justify-between">
+                    <h1 className="text-2xl font-bold">Задачи на логику</h1>
 
-                <span className="p-2 border border-blue-300 rounded-lg bg-blue-100 text-sm text-gray-700">
-                    {started ? `${elapsed} сек.` : "Не начато"}
-                </span>
-            </div>
-
-            <div className="flex items-center justify-between text-sm">
-                <span>
-                    Задача {questionIndex + 1} из {questions.length}
-                </span>
-
-                <span>Правильных ответов: {correctAnswers}</span>
-            </div>
-
-            <div className="h-2 overflow-hidden rounded-full bg-gray-200">
-                <div
-                    className="h-full rounded-full bg-blue-600 transition-all"
-                    style={{
-                        width: `${((questionIndex + (selectedAnswer !== null ? 1 : 0)) / questions.length) * 100}%`,
-                    }}
-                />
-            </div>
-            <section className="rounded-xl border border-blue-300 p-6">
-                <h2 className="mb-6 text-lg font-semibold">{question.question}</h2>
-
-                <div className="flex flex-col gap-3">
-                    {question.answers.map((answer, index) => {
-                        const isSelected = selectedAnswer === index;
-                        const isRight = question.correctAnswer === index;
-
-                        let answerStyle = "border-gray-200 hover:border-blue-500";
-
-                        if (selectedAnswer !== null && isRight) {
-                            answerStyle = "border-green-500 bg-green-50";
-                        } else if (isSelected && !isCorrect) {
-                            answerStyle = "border-red-500 bg-red-50";
-                        }
-
-                        return (
-                            <button
-                                key={index}
-                                onClick={() => handleAnswer(index)}
-                                disabled={selectedAnswer !== null}
-                                className={`rounded-lg border p-4 text-left transition-colors disabled:cursor-default ${answerStyle}`}
-                            >
-                                <span className="mr-3 font-semibold">{String.fromCharCode(65 + index)}.</span>
-                                {answer}
-                            </button>
-                        );
-                    })}
+                    <span className="p-2 border border-blue-300 rounded-lg bg-blue-100 text-sm text-gray-700">
+                        {started ? `${elapsed} сек.` : "Не начато"}
+                    </span>
                 </div>
-            </section>
-            {selectedAnswer !== null && (
-                <section className="flex flex-col gap-3 rounded-xl bg-blue-100 border border-blue-300 p-5">
-                    <h3 className={`font-semibold ${isCorrect ? "text-green-600" : "text-red-600"}`}>
-                        {isCorrect ? "Правильно!" : "Неправильно!"}
-                    </h3>
 
-                    <p className="text-sm text-gray-600">{question.explanation}</p>
+                <div className="flex items-center justify-between text-sm">
+                    <span>
+                        Задача {questionIndex + 1} из {questions.length}
+                    </span>
 
-                    <button
-                        onClick={handleNext}
-                        className="mt-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700"
-                    >
-                        {isLastQuestion ? "Завершить уровень" : "Следующая задача"}
-                    </button>
+                    <span>Правильных ответов: {correctAnswers}</span>
+                </div>
+
+                <div className="h-2 overflow-hidden rounded-full bg-gray-200">
+                    <div
+                        className="h-full rounded-full bg-blue-600 transition-all"
+                        style={{
+                            width: `${((questionIndex + (selectedAnswer !== null ? 1 : 0)) / questions.length) * 100}%`,
+                        }}
+                    />
+                </div>
+                <section className="rounded-xl border border-blue-300 p-6">
+                    <h2 className="mb-6 text-lg font-semibold">{question.question}</h2>
+
+                    <div className="flex flex-col gap-3">
+                        {question.answers.map((answer, index) => {
+                            const isSelected = selectedAnswer === index;
+                            const isRight = question.correctAnswer === index;
+
+                            let answerStyle = "border-gray-200 hover:border-blue-500";
+
+                            if (selectedAnswer !== null && isRight) {
+                                answerStyle = "border-green-500 bg-green-50";
+                            } else if (isSelected && !isCorrect) {
+                                answerStyle = "border-red-500 bg-red-50";
+                            }
+
+                            return (
+                                <button
+                                    key={index}
+                                    onClick={() => handleAnswer(index)}
+                                    disabled={selectedAnswer !== null}
+                                    className={`rounded-lg border p-4 text-left transition-colors disabled:cursor-default ${answerStyle}`}
+                                >
+                                    <span className="mr-3 font-semibold">{String.fromCharCode(65 + index)}.</span>
+                                    {answer}
+                                </button>
+                            );
+                        })}
+                    </div>
                 </section>
-            )}
+                {selectedAnswer !== null && (
+                    <section className="flex flex-col gap-3 rounded-xl bg-blue-100 border border-blue-300 p-5">
+                        <h3 className={`font-semibold ${isCorrect ? "text-green-600" : "text-red-600"}`}>
+                            {isCorrect ? "Правильно!" : "Неправильно!"}
+                        </h3>
+
+                        <p className="text-sm text-gray-600">{question.explanation}</p>
+
+                        <button
+                            onClick={handleNext}
+                            className="mt-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700"
+                        >
+                            {isLastQuestion ? "Завершить уровень" : "Следующая задача"}
+                        </button>
+                    </section>
+                )}
+            </div>
         </main>
     );
 };
