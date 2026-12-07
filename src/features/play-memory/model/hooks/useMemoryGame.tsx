@@ -57,7 +57,6 @@ export const useMemoryGame = ({ levelId, run }: Props) => {
         setStartedAt(Date.now());
     };
 
-    // Таймер
     useEffect(() => {
         if (startedAt === null || finished) return;
 
@@ -68,33 +67,28 @@ export const useMemoryGame = ({ levelId, run }: Props) => {
         return () => clearInterval(interval);
     }, [startedAt, finished]);
 
-    // Открытие карточки и проверка пары
     const handleCardClick = (card: MemoryCard) => {
         if (isLocked || finished || selectedIds.includes(card.id) || matchedIds.includes(card.pairId)) {
             return;
         }
 
-        // Первая карточка
         if (selectedIds.length === 0) {
             setSelectedIds([card.id]);
             return;
         }
 
-        // Вторая карточка
         const firstCard = cards.find((item) => item.id === selectedIds[0]);
 
         if (!firstCard) return;
 
         setAttempts((prev) => prev + 1);
 
-        // Совпадение
         if (firstCard.pairId === card.pairId) {
             const newMatchedIds = [...matchedIds, card.pairId];
 
             setMatchedIds(newMatchedIds);
             setSelectedIds([]);
 
-            // Все пары найдены
             if (newMatchedIds.length === pairs.length) {
                 const finalTime = elapsed;
                 const normalTime = pairs.length * 5;
@@ -111,7 +105,6 @@ export const useMemoryGame = ({ levelId, run }: Props) => {
             return;
         }
 
-        // Карточки не совпали
         setIsLocked(true);
         setSelectedIds((prev) => [...prev, card.id]);
 

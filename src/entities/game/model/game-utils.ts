@@ -28,7 +28,6 @@ export function generateQuizQuestions() {
         3: shuffleArray(QUESTION_BANK.filter((q) => q.difficulty === 3)),
     };
 
-    // Количество вопросов каждой сложности для каждого квиза.
     const distribution = [
         { 1: 8, 2: 2, 3: 0 },
         { 1: 6, 2: 4, 3: 0 },
